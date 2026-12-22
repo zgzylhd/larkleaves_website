@@ -128,7 +128,7 @@
       const start=yt.start+(q.start||0);
       return {id:yt.id,start,href:'https://www.youtube.com/watch?v='+yt.id+(start?'&t='+start+'s':'')};
     }
-    return {folder:local('streams/'+lang+'/'+q.file+'/'),track:data.streams[lang][q.file],start:q.start||0};
+    return {folder:local('streams/'+lang+'/'+q.file+'/'),track:data.streams?.[lang]?.[q.file],start:q.start||0};
   }
   function watchAll() {
     return '<a class="watchAll" href="'+link('full')+'">'+icon('play')+'<span>'+text.full+'</span><time dir="ltr">'+data.full.clip+'</time></a>';
